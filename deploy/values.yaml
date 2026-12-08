@@ -9,14 +9,14 @@ image:
   repository: zot.clockmost.com/meru/janus
   digest: sha256:e4aee5acb7e70c0505185f170064730274e131bebe42f0107666c56827c45c88
   tag: "456fbfc7eb2a"
-# Its Gitea bot's token (meru-janus-identities.sh -> apps/meru/janus/eso/gitea): read on Meru/requests, enough to
+# Its Forgejo bot's token (apps/meru/janus/eso/forgejo, Meru/forgejo robots Job): read on Meru/requests, enough to
 # open AGit PRs there (D93). Without it Janus answers 503 on submit and only lists.
 secretEnv:
   JANUS_GITEA_TOKEN:
-    secret: gitea
+    secret: forgejo # robot janus on Forgejo (Meru/forgejo robots Job)
     key: token
 externalSecrets:
-  gitea: {}
+  forgejo: {}
 # Its own OpenBao login (D99, meru-janus-identities.sh step 3): create-only on apps/meru/<app>/eso/env, for a new
 # app's secret values. Without the role it takes no secret values; requests without secrets work as before.
 openbaoLogin:
